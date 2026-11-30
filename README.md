@@ -1,5 +1,7 @@
 # 药明白 · 药物信息查询系统（MVP 演示）
 
+[![CI](https://github.com/Kyl-Boop/Drug-Information-Lookup-System/actions/workflows/ci.yml/badge.svg)](https://github.com/Kyl-Boop/Drug-Information-Lookup-System/actions/workflows/ci.yml)
+
 面向普通百姓的药品信息查询 H5 原型：搜索药品、查看“说人话”的说明书、扫码识药、药物相互作用自查。
 
 > **重要：本项目所有药品数据均为虚构占位内容。**
@@ -83,6 +85,24 @@ pnpm start       # API 同时托管静态页面，访问 http://127.0.0.1:8787
 | `pnpm build` | 构建 H5 静态资源 |
 | `pnpm start` | 生产模式启动（API + 静态站点） |
 | `pnpm typecheck` | API 用 tsc、H5 用 vue-tsc 做类型检查 |
+| `pnpm smoke` | 对已启动的 API 跑接口冒烟测试 |
+
+## 持续集成
+
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml) 在 push / PR 到 `main` 时运行两个 job：
+
+| Job | 内容 |
+|---|---|
+| **Typecheck & Build** | `pnpm install --frozen-lockfile` → `pnpm typecheck` → `pnpm build`，并上传 `h5-dist` 产物 |
+| **API Smoke** | 建库播种 → 启动 Fastify → 执行 `scripts/smoke.mjs` 的 9 项接口断言（健康检查、搜索、拼音、404、详情、条码、相互作用） |
+
+本地复跑冒烟测试：
+
+```bash
+pnpm seed
+pnpm dev:api      # 另开一个终端
+pnpm smoke
+```
 
 ## API 一览
 
