@@ -1,0 +1,19 @@
+{
+  "name": "drug-info-mvp",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "packageManager": "pnpm@11.28.5",
+  "engines": {
+    "node": ">=22.6"
+  },
+  "scripts": {
+    "dev": "pnpm -r --parallel dev",
+    "dev:api": "pnpm --filter @drug/api dev",
+    "dev:h5": "pnpm --filter @drug/h5 dev",
+    "build": "pnpm --filter @drug/h5 build",
+    "start": "pnpm --filter @drug/api start",
+    "seed": "pnpm --filter @drug/api seed",
+    "typecheck": "pnpm -r typecheck"
+  }
+}

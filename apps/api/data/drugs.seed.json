@@ -1,0 +1,1543 @@
+[
+  {
+    "approvalNo": "DEMO-OTC-0001",
+    "genericName": "示例感冒颗粒",
+    "tradeName": "演示牌",
+    "dosageForm": "颗粒剂",
+    "spec": "10g×9袋",
+    "manufacturer": "示例药业（演示）有限公司",
+    "drugType": "OTC甲",
+    "isOtc": true,
+    "popularity": 980,
+    "ingredients": [
+      "示例成分A",
+      "示例成分B"
+    ],
+    "l1Summary": "用于缓解感冒引起的发热、头痛、鼻塞、流涕。",
+    "indications": "【占位】用于演示感冒相关症状的查询流程，包括发热、头痛、鼻塞、流涕、咽痛。",
+    "usageDosage": "【占位】开水冲服。一次 1 袋，一日 3 次。",
+    "adverseReactions": "【占位】偶见嗜睡、口干、轻度胃部不适。",
+    "contraindications": "【占位】对本品任一成分过敏者禁用；严重肝肾功能不全者禁用。",
+    "precautions": [
+      "【占位】服药期间不得驾驶机、车、船，不得从事高空作业。",
+      "【占位】服药 3 天症状无缓解，应停药并咨询医师。",
+      "【占位】不得与含同类成分的药品同时服用。"
+    ],
+    "keywords": [
+      "感冒",
+      "发烧",
+      "发热",
+      "头痛",
+      "鼻塞",
+      "流涕",
+      "咽痛"
+    ],
+    "storage": "【占位】密封，置阴凉干燥处。",
+    "shelfLife": "24 个月",
+    "warnings": [
+      {
+        "level": "warning",
+        "title": "含镇静成分",
+        "text": "【占位】本品可能引起嗜睡，服药后避免驾车或操作机械。"
+      }
+    ],
+    "barcode": "6900000000014",
+    "populations": [
+      {
+        "group": "孕妇及哺乳期妇女",
+        "level": "慎用",
+        "text": "【占位】孕妇及哺乳期妇女应在医师指导下使用。"
+      },
+      {
+        "group": "儿童",
+        "level": "遵医嘱",
+        "text": "【占位】儿童用药需由医师根据年龄、体重确定剂量。"
+      },
+      {
+        "group": "老年人",
+        "level": "遵医嘱",
+        "text": "【占位】老年人肝肾功能可能减退，宜在医师指导下减量使用。"
+      },
+      {
+        "group": "肝功能不全",
+        "level": "慎用",
+        "text": "【占位】肝功能不全者应在医师指导下使用。"
+      },
+      {
+        "group": "肾功能不全",
+        "level": "慎用",
+        "text": "【占位】肾功能不全者应在医师指导下使用。"
+      },
+      {
+        "group": "驾驶员及机械操作者",
+        "level": "慎用",
+        "text": "【占位】本品可能引起嗜睡，服药后不宜驾驶或操作机械。"
+      }
+    ],
+    "sections": [
+      {
+        "code": "ingredients",
+        "title": "成份",
+        "text": "【占位】本品主要成分为示例成分A、示例成分B。辅料为示例辅料。"
+      },
+      {
+        "code": "indications",
+        "title": "适应症",
+        "text": "【占位】用于演示感冒相关症状的查询流程，包括发热、头痛、鼻塞、流涕、咽痛。"
+      },
+      {
+        "code": "usage",
+        "title": "用法用量",
+        "text": "【占位】开水冲服。一次 1 袋，一日 3 次。"
+      },
+      {
+        "code": "adverse",
+        "title": "不良反应",
+        "text": "【占位】偶见嗜睡、口干、轻度胃部不适。"
+      },
+      {
+        "code": "contraindication",
+        "title": "禁忌",
+        "text": "【占位】对本品任一成分过敏者禁用；严重肝肾功能不全者禁用。"
+      },
+      {
+        "code": "precaution",
+        "title": "注意事项",
+        "text": "【占位】服药期间不得驾驶机、车、船，不得从事高空作业。 【占位】服药 3 天症状无缓解，应停药并咨询医师。 【占位】不得与含同类成分的药品同时服用。"
+      },
+      {
+        "code": "population",
+        "title": "特殊人群用药",
+        "text": "【占位】参见详情页“特殊人群”卡片，内容为演示文本。"
+      },
+      {
+        "code": "interaction",
+        "title": "药物相互作用",
+        "text": "【占位】与其他药物同时使用可能发生相互作用，详情请咨询医师或药师。"
+      },
+      {
+        "code": "storage",
+        "title": "贮藏",
+        "text": "【占位】密封，置阴凉干燥处。"
+      },
+      {
+        "code": "shelfLife",
+        "title": "有效期",
+        "text": "24 个月"
+      }
+    ],
+    "source": {
+      "name": "演示数据集（非真实药品信息）",
+      "version": "v0.1-demo",
+      "updatedAt": "2026-11-01"
+    }
+  },
+  {
+    "approvalNo": "DEMO-OTC-0002",
+    "genericName": "示例退热片",
+    "tradeName": "演示牌",
+    "dosageForm": "片剂",
+    "spec": "0.5g×12片",
+    "manufacturer": "示例药业（演示）有限公司",
+    "drugType": "OTC甲",
+    "isOtc": true,
+    "popularity": 860,
+    "ingredients": [
+      "示例成分B"
+    ],
+    "l1Summary": "用于普通感冒或流行性感冒引起的发热，也用于缓解轻至中度疼痛。",
+    "indications": "【占位】用于演示发热与轻中度疼痛（头痛、牙痛、肌肉痛）的查询流程。",
+    "usageDosage": "【占位】口服。成人一次 1 片，若持续发热或疼痛，可间隔 4~6 小时重复用药一次，24 小时内不超过 4 片。",
+    "adverseReactions": "【占位】偶见恶心、胃部不适、皮疹。",
+    "contraindications": "【占位】对本品过敏者禁用；严重肝肾功能不全者禁用。",
+    "precautions": [
+      "【占位】不能同时服用其他含有同类成分的药品。",
+      "【占位】用于止痛不超过 5 天，用于解热不超过 3 天。"
+    ],
+    "keywords": [
+      "退烧",
+      "退热",
+      "发热",
+      "发烧",
+      "头痛",
+      "牙痛",
+      "疼痛"
+    ],
+    "storage": "【占位】密封保存。",
+    "shelfLife": "36 个月",
+    "warnings": [
+      {
+        "level": "info",
+        "title": "避免重复用药",
+        "text": "【占位】许多复方感冒药含同类成分，合用可能造成过量。"
+      }
+    ],
+    "barcode": "6900000000021",
+    "populations": [
+      {
+        "group": "孕妇及哺乳期妇女",
+        "level": "慎用",
+        "text": "【占位】孕妇及哺乳期妇女应在医师指导下使用。"
+      },
+      {
+        "group": "儿童",
+        "level": "遵医嘱",
+        "text": "【占位】儿童用药需由医师根据年龄、体重确定剂量。"
+      },
+      {
+        "group": "老年人",
+        "level": "遵医嘱",
+        "text": "【占位】老年人肝肾功能可能减退，宜在医师指导下减量使用。"
+      },
+      {
+        "group": "肝功能不全",
+        "level": "慎用",
+        "text": "【占位】肝功能不全者应在医师指导下使用。"
+      },
+      {
+        "group": "肾功能不全",
+        "level": "慎用",
+        "text": "【占位】肾功能不全者应在医师指导下使用。"
+      },
+      {
+        "group": "驾驶员及机械操作者",
+        "level": "可用",
+        "text": "【占位】常规剂量下一般不影响驾驶，如出现头晕请避免驾驶。"
+      }
+    ],
+    "sections": [
+      {
+        "code": "ingredients",
+        "title": "成份",
+        "text": "【占位】本品主要成分为示例成分B。辅料为示例辅料。"
+      },
+      {
+        "code": "indications",
+        "title": "适应症",
+        "text": "【占位】用于演示发热与轻中度疼痛（头痛、牙痛、肌肉痛）的查询流程。"
+      },
+      {
+        "code": "usage",
+        "title": "用法用量",
+        "text": "【占位】口服。成人一次 1 片，若持续发热或疼痛，可间隔 4~6 小时重复用药一次，24 小时内不超过 4 片。"
+      },
+      {
+        "code": "adverse",
+        "title": "不良反应",
+        "text": "【占位】偶见恶心、胃部不适、皮疹。"
+      },
+      {
+        "code": "contraindication",
+        "title": "禁忌",
+        "text": "【占位】对本品过敏者禁用；严重肝肾功能不全者禁用。"
+      },
+      {
+        "code": "precaution",
+        "title": "注意事项",
+        "text": "【占位】不能同时服用其他含有同类成分的药品。 【占位】用于止痛不超过 5 天，用于解热不超过 3 天。"
+      },
+      {
+        "code": "population",
+        "title": "特殊人群用药",
+        "text": "【占位】参见详情页“特殊人群”卡片，内容为演示文本。"
+      },
+      {
+        "code": "interaction",
+        "title": "药物相互作用",
+        "text": "【占位】与其他药物同时使用可能发生相互作用，详情请咨询医师或药师。"
+      },
+      {
+        "code": "storage",
+        "title": "贮藏",
+        "text": "【占位】密封保存。"
+      },
+      {
+        "code": "shelfLife",
+        "title": "有效期",
+        "text": "36 个月"
+      }
+    ],
+    "source": {
+      "name": "演示数据集（非真实药品信息）",
+      "version": "v0.1-demo",
+      "updatedAt": "2026-11-01"
+    }
+  },
+  {
+    "approvalNo": "DEMO-OTC-0003",
+    "genericName": "示例止咳糖浆",
+    "tradeName": "演示牌",
+    "dosageForm": "糖浆剂",
+    "spec": "100ml",
+    "manufacturer": "示例制药（演示）有限公司",
+    "drugType": "OTC甲",
+    "isOtc": true,
+    "popularity": 640,
+    "ingredients": [
+      "示例成分C"
+    ],
+    "l1Summary": "用于缓解咳嗽、咽部不适。",
+    "indications": "【占位】用于演示咳嗽、咽痒、咽痛的查询流程。",
+    "usageDosage": "【占位】口服。成人一次 10ml，一日 3 次，服时摇匀。",
+    "adverseReactions": "【占位】偶见轻度头晕、口干。",
+    "contraindications": "【占位】对本品过敏者禁用；糖尿病患者慎用。",
+    "precautions": [
+      "【占位】服药期间避免同时服用镇静类药物。",
+      "【占位】咳嗽持续超过 1 周应就医。"
+    ],
+    "keywords": [
+      "咳嗽",
+      "咽痛",
+      "咽痒",
+      "止咳"
+    ],
+    "storage": "【占位】密封，避光保存。",
+    "shelfLife": "18 个月",
+    "warnings": [
+      {
+        "level": "warning",
+        "title": "可能嗜睡",
+        "text": "【占位】本品含镇静类成分，服药后不宜驾驶。"
+      }
+    ],
+    "barcode": "6900000000038",
+    "populations": [
+      {
+        "group": "孕妇及哺乳期妇女",
+        "level": "慎用",
+        "text": "【占位】孕妇及哺乳期妇女应在医师指导下使用。"
+      },
+      {
+        "group": "儿童",
+        "level": "遵医嘱",
+        "text": "【占位】儿童用药需由医师根据年龄、体重确定剂量。"
+      },
+      {
+        "group": "老年人",
+        "level": "遵医嘱",
+        "text": "【占位】老年人肝肾功能可能减退，宜在医师指导下减量使用。"
+      },
+      {
+        "group": "肝功能不全",
+        "level": "慎用",
+        "text": "【占位】肝功能不全者应在医师指导下使用。"
+      },
+      {
+        "group": "肾功能不全",
+        "level": "慎用",
+        "text": "【占位】肾功能不全者应在医师指导下使用。"
+      },
+      {
+        "group": "驾驶员及机械操作者",
+        "level": "慎用",
+        "text": "【占位】本品可能引起嗜睡，服药后不宜驾驶或操作机械。"
+      }
+    ],
+    "sections": [
+      {
+        "code": "ingredients",
+        "title": "成份",
+        "text": "【占位】本品主要成分为示例成分C。辅料为示例辅料。"
+      },
+      {
+        "code": "indications",
+        "title": "适应症",
+        "text": "【占位】用于演示咳嗽、咽痒、咽痛的查询流程。"
+      },
+      {
+        "code": "usage",
+        "title": "用法用量",
+        "text": "【占位】口服。成人一次 10ml，一日 3 次，服时摇匀。"
+      },
+      {
+        "code": "adverse",
+        "title": "不良反应",
+        "text": "【占位】偶见轻度头晕、口干。"
+      },
+      {
+        "code": "contraindication",
+        "title": "禁忌",
+        "text": "【占位】对本品过敏者禁用；糖尿病患者慎用。"
+      },
+      {
+        "code": "precaution",
+        "title": "注意事项",
+        "text": "【占位】服药期间避免同时服用镇静类药物。 【占位】咳嗽持续超过 1 周应就医。"
+      },
+      {
+        "code": "population",
+        "title": "特殊人群用药",
+        "text": "【占位】参见详情页“特殊人群”卡片，内容为演示文本。"
+      },
+      {
+        "code": "interaction",
+        "title": "药物相互作用",
+        "text": "【占位】与其他药物同时使用可能发生相互作用，详情请咨询医师或药师。"
+      },
+      {
+        "code": "storage",
+        "title": "贮藏",
+        "text": "【占位】密封，避光保存。"
+      },
+      {
+        "code": "shelfLife",
+        "title": "有效期",
+        "text": "18 个月"
+      }
+    ],
+    "source": {
+      "name": "演示数据集（非真实药品信息）",
+      "version": "v0.1-demo",
+      "updatedAt": "2026-11-01"
+    }
+  },
+  {
+    "approvalNo": "DEMO-RX-0004",
+    "genericName": "示例降压片",
+    "tradeName": "演示牌",
+    "dosageForm": "片剂",
+    "spec": "5mg×28片",
+    "manufacturer": "示例制药（演示）有限公司",
+    "drugType": "Rx",
+    "isOtc": false,
+    "popularity": 520,
+    "ingredients": [
+      "示例成分D"
+    ],
+    "l1Summary": "用于高血压的长期治疗（演示用）。",
+    "indications": "【占位】用于演示高血压用药信息的查询流程。",
+    "usageDosage": "【占位】口服。一次 1 片，一日 1 次，建议每日固定时间服用。剂量调整须遵医嘱。",
+    "adverseReactions": "【占位】可能出现头晕、乏力、踝部水肿。",
+    "contraindications": "【占位】对本品过敏者禁用；妊娠期妇女禁用。",
+    "precautions": [
+      "【占位】不可自行停药或调整剂量。",
+      "【占位】起身时动作宜缓慢，避免体位性低血压。"
+    ],
+    "keywords": [
+      "高血压",
+      "降压",
+      "血压"
+    ],
+    "storage": "【占位】密封，30℃ 以下保存。",
+    "shelfLife": "24 个月",
+    "warnings": [
+      {
+        "level": "danger",
+        "title": "处方药",
+        "text": "【占位】本品为处方药，须凭医师处方使用，不可自行购买或停药。"
+      }
+    ],
+    "barcode": "6900000000045",
+    "populations": [
+      {
+        "group": "孕妇及哺乳期妇女",
+        "level": "禁用",
+        "text": "【占位】妊娠期及哺乳期妇女禁用，具体请咨询医师。"
+      },
+      {
+        "group": "儿童",
+        "level": "遵医嘱",
+        "text": "【占位】儿童用药需由医师根据年龄、体重确定剂量。"
+      },
+      {
+        "group": "老年人",
+        "level": "遵医嘱",
+        "text": "【占位】老年人肝肾功能可能减退，宜在医师指导下减量使用。"
+      },
+      {
+        "group": "肝功能不全",
+        "level": "慎用",
+        "text": "【占位】肝功能不全者应在医师指导下使用。"
+      },
+      {
+        "group": "肾功能不全",
+        "level": "慎用",
+        "text": "【占位】肾功能不全者应在医师指导下使用。"
+      },
+      {
+        "group": "驾驶员及机械操作者",
+        "level": "可用",
+        "text": "【占位】常规剂量下一般不影响驾驶，如出现头晕请避免驾驶。"
+      }
+    ],
+    "sections": [
+      {
+        "code": "ingredients",
+        "title": "成份",
+        "text": "【占位】本品主要成分为示例成分D。辅料为示例辅料。"
+      },
+      {
+        "code": "indications",
+        "title": "适应症",
+        "text": "【占位】用于演示高血压用药信息的查询流程。"
+      },
+      {
+        "code": "usage",
+        "title": "用法用量",
+        "text": "【占位】口服。一次 1 片，一日 1 次，建议每日固定时间服用。剂量调整须遵医嘱。"
+      },
+      {
+        "code": "adverse",
+        "title": "不良反应",
+        "text": "【占位】可能出现头晕、乏力、踝部水肿。"
+      },
+      {
+        "code": "contraindication",
+        "title": "禁忌",
+        "text": "【占位】对本品过敏者禁用；妊娠期妇女禁用。"
+      },
+      {
+        "code": "precaution",
+        "title": "注意事项",
+        "text": "【占位】不可自行停药或调整剂量。 【占位】起身时动作宜缓慢，避免体位性低血压。"
+      },
+      {
+        "code": "population",
+        "title": "特殊人群用药",
+        "text": "【占位】参见详情页“特殊人群”卡片，内容为演示文本。"
+      },
+      {
+        "code": "interaction",
+        "title": "药物相互作用",
+        "text": "【占位】与其他药物同时使用可能发生相互作用，详情请咨询医师或药师。"
+      },
+      {
+        "code": "storage",
+        "title": "贮藏",
+        "text": "【占位】密封，30℃ 以下保存。"
+      },
+      {
+        "code": "shelfLife",
+        "title": "有效期",
+        "text": "24 个月"
+      }
+    ],
+    "source": {
+      "name": "演示数据集（非真实药品信息）",
+      "version": "v0.1-demo",
+      "updatedAt": "2026-11-01"
+    }
+  },
+  {
+    "approvalNo": "DEMO-RX-0005",
+    "genericName": "示例降糖胶囊",
+    "tradeName": "演示牌",
+    "dosageForm": "胶囊剂",
+    "spec": "0.25g×24粒",
+    "manufacturer": "示例生物（演示）有限公司",
+    "drugType": "Rx",
+    "isOtc": false,
+    "popularity": 480,
+    "ingredients": [
+      "示例成分D",
+      "示例成分G"
+    ],
+    "l1Summary": "用于 2 型糖尿病的血糖控制（演示用）。",
+    "indications": "【占位】用于演示糖尿病用药信息的查询流程。",
+    "usageDosage": "【占位】口服。一次 1 粒，一日 2 次，餐前服用。具体方案遵医嘱。",
+    "adverseReactions": "【占位】可能出现低血糖、胃肠不适。",
+    "contraindications": "【占位】1 型糖尿病、严重肝肾功能不全者禁用。",
+    "precautions": [
+      "【占位】用药期间应规律监测血糖。",
+      "【占位】出现心慌、出汗、手抖等低血糖表现时应及时处理。"
+    ],
+    "keywords": [
+      "糖尿病",
+      "血糖",
+      "降糖"
+    ],
+    "storage": "【占位】密封，阴凉干燥处保存。",
+    "shelfLife": "24 个月",
+    "warnings": [
+      {
+        "level": "danger",
+        "title": "低血糖风险",
+        "text": "【占位】与其他降糖药合用时低血糖风险增加，需遵医嘱调整。"
+      }
+    ],
+    "barcode": "6900000000052",
+    "populations": [
+      {
+        "group": "孕妇及哺乳期妇女",
+        "level": "禁用",
+        "text": "【占位】妊娠期及哺乳期妇女禁用，具体请咨询医师。"
+      },
+      {
+        "group": "儿童",
+        "level": "遵医嘱",
+        "text": "【占位】儿童用药需由医师根据年龄、体重确定剂量。"
+      },
+      {
+        "group": "老年人",
+        "level": "遵医嘱",
+        "text": "【占位】老年人肝肾功能可能减退，宜在医师指导下减量使用。"
+      },
+      {
+        "group": "肝功能不全",
+        "level": "慎用",
+        "text": "【占位】肝功能不全者应在医师指导下使用。"
+      },
+      {
+        "group": "肾功能不全",
+        "level": "慎用",
+        "text": "【占位】肾功能不全者应在医师指导下使用。"
+      },
+      {
+        "group": "驾驶员及机械操作者",
+        "level": "可用",
+        "text": "【占位】常规剂量下一般不影响驾驶，如出现头晕请避免驾驶。"
+      }
+    ],
+    "sections": [
+      {
+        "code": "ingredients",
+        "title": "成份",
+        "text": "【占位】本品主要成分为示例成分D、示例成分G。辅料为示例辅料。"
+      },
+      {
+        "code": "indications",
+        "title": "适应症",
+        "text": "【占位】用于演示糖尿病用药信息的查询流程。"
+      },
+      {
+        "code": "usage",
+        "title": "用法用量",
+        "text": "【占位】口服。一次 1 粒，一日 2 次，餐前服用。具体方案遵医嘱。"
+      },
+      {
+        "code": "adverse",
+        "title": "不良反应",
+        "text": "【占位】可能出现低血糖、胃肠不适。"
+      },
+      {
+        "code": "contraindication",
+        "title": "禁忌",
+        "text": "【占位】1 型糖尿病、严重肝肾功能不全者禁用。"
+      },
+      {
+        "code": "precaution",
+        "title": "注意事项",
+        "text": "【占位】用药期间应规律监测血糖。 【占位】出现心慌、出汗、手抖等低血糖表现时应及时处理。"
+      },
+      {
+        "code": "population",
+        "title": "特殊人群用药",
+        "text": "【占位】参见详情页“特殊人群”卡片，内容为演示文本。"
+      },
+      {
+        "code": "interaction",
+        "title": "药物相互作用",
+        "text": "【占位】与其他药物同时使用可能发生相互作用，详情请咨询医师或药师。"
+      },
+      {
+        "code": "storage",
+        "title": "贮藏",
+        "text": "【占位】密封，阴凉干燥处保存。"
+      },
+      {
+        "code": "shelfLife",
+        "title": "有效期",
+        "text": "24 个月"
+      }
+    ],
+    "source": {
+      "name": "演示数据集（非真实药品信息）",
+      "version": "v0.1-demo",
+      "updatedAt": "2026-11-01"
+    }
+  },
+  {
+    "approvalNo": "DEMO-OTC-0006",
+    "genericName": "示例胃舒片",
+    "tradeName": "演示牌",
+    "dosageForm": "片剂",
+    "spec": "0.3g×24片",
+    "manufacturer": "示例药业（演示）有限公司",
+    "drugType": "OTC甲",
+    "isOtc": true,
+    "popularity": 610,
+    "ingredients": [
+      "示例成分E"
+    ],
+    "l1Summary": "用于缓解胃痛、反酸、胃部灼热感。",
+    "indications": "【占位】用于演示胃部不适相关症状的查询流程。",
+    "usageDosage": "【占位】口服。一次 2 片，一日 3 次，饭后服用。",
+    "adverseReactions": "【占位】偶见口干、便秘。",
+    "contraindications": "【占位】对本品过敏者禁用。",
+    "precautions": [
+      "【占位】连续服用不超过 7 天。",
+      "【占位】与其他药物间隔 1~2 小时服用。"
+    ],
+    "keywords": [
+      "胃痛",
+      "反酸",
+      "胃胀",
+      "胃部不适",
+      "烧心"
+    ],
+    "storage": "【占位】密封保存。",
+    "shelfLife": "24 个月",
+    "warnings": [
+      {
+        "level": "info",
+        "title": "影响其他药物吸收",
+        "text": "【占位】本品可能影响部分药物的吸收，建议与其他药物间隔服用。"
+      }
+    ],
+    "barcode": "6900000000069",
+    "populations": [
+      {
+        "group": "孕妇及哺乳期妇女",
+        "level": "慎用",
+        "text": "【占位】孕妇及哺乳期妇女应在医师指导下使用。"
+      },
+      {
+        "group": "儿童",
+        "level": "遵医嘱",
+        "text": "【占位】儿童用药需由医师根据年龄、体重确定剂量。"
+      },
+      {
+        "group": "老年人",
+        "level": "遵医嘱",
+        "text": "【占位】老年人肝肾功能可能减退，宜在医师指导下减量使用。"
+      },
+      {
+        "group": "肝功能不全",
+        "level": "慎用",
+        "text": "【占位】肝功能不全者应在医师指导下使用。"
+      },
+      {
+        "group": "肾功能不全",
+        "level": "慎用",
+        "text": "【占位】肾功能不全者应在医师指导下使用。"
+      },
+      {
+        "group": "驾驶员及机械操作者",
+        "level": "可用",
+        "text": "【占位】常规剂量下一般不影响驾驶，如出现头晕请避免驾驶。"
+      }
+    ],
+    "sections": [
+      {
+        "code": "ingredients",
+        "title": "成份",
+        "text": "【占位】本品主要成分为示例成分E。辅料为示例辅料。"
+      },
+      {
+        "code": "indications",
+        "title": "适应症",
+        "text": "【占位】用于演示胃部不适相关症状的查询流程。"
+      },
+      {
+        "code": "usage",
+        "title": "用法用量",
+        "text": "【占位】口服。一次 2 片，一日 3 次，饭后服用。"
+      },
+      {
+        "code": "adverse",
+        "title": "不良反应",
+        "text": "【占位】偶见口干、便秘。"
+      },
+      {
+        "code": "contraindication",
+        "title": "禁忌",
+        "text": "【占位】对本品过敏者禁用。"
+      },
+      {
+        "code": "precaution",
+        "title": "注意事项",
+        "text": "【占位】连续服用不超过 7 天。 【占位】与其他药物间隔 1~2 小时服用。"
+      },
+      {
+        "code": "population",
+        "title": "特殊人群用药",
+        "text": "【占位】参见详情页“特殊人群”卡片，内容为演示文本。"
+      },
+      {
+        "code": "interaction",
+        "title": "药物相互作用",
+        "text": "【占位】与其他药物同时使用可能发生相互作用，详情请咨询医师或药师。"
+      },
+      {
+        "code": "storage",
+        "title": "贮藏",
+        "text": "【占位】密封保存。"
+      },
+      {
+        "code": "shelfLife",
+        "title": "有效期",
+        "text": "24 个月"
+      }
+    ],
+    "source": {
+      "name": "演示数据集（非真实药品信息）",
+      "version": "v0.1-demo",
+      "updatedAt": "2026-11-01"
+    }
+  },
+  {
+    "approvalNo": "DEMO-OTC-0007",
+    "genericName": "示例抗过敏片",
+    "tradeName": "演示牌",
+    "dosageForm": "片剂",
+    "spec": "10mg×6片",
+    "manufacturer": "示例药业（演示）有限公司",
+    "drugType": "OTC乙",
+    "isOtc": true,
+    "popularity": 430,
+    "ingredients": [
+      "示例成分C"
+    ],
+    "l1Summary": "用于缓解过敏性鼻炎、荨麻疹等过敏症状。",
+    "indications": "【占位】用于演示过敏相关症状的查询流程，如打喷嚏、流涕、皮肤瘙痒。",
+    "usageDosage": "【占位】口服。成人一次 1 片，一日 1 次。",
+    "adverseReactions": "【占位】可能出现嗜睡、口干、乏力。",
+    "contraindications": "【占位】对本品过敏者禁用；青光眼患者慎用。",
+    "precautions": [
+      "【占位】服药期间避免饮酒。",
+      "【占位】服药后不宜驾驶或操作机械。"
+    ],
+    "keywords": [
+      "过敏",
+      "荨麻疹",
+      "鼻炎",
+      "打喷嚏",
+      "皮肤瘙痒"
+    ],
+    "storage": "【占位】密封，避光保存。",
+    "shelfLife": "24 个月",
+    "warnings": [
+      {
+        "level": "warning",
+        "title": "嗜睡",
+        "text": "【占位】本品可引起嗜睡，服药后请勿驾车。"
+      }
+    ],
+    "barcode": "6900000000076",
+    "populations": [
+      {
+        "group": "孕妇及哺乳期妇女",
+        "level": "慎用",
+        "text": "【占位】孕妇及哺乳期妇女应在医师指导下使用。"
+      },
+      {
+        "group": "儿童",
+        "level": "遵医嘱",
+        "text": "【占位】儿童用药需由医师根据年龄、体重确定剂量。"
+      },
+      {
+        "group": "老年人",
+        "level": "遵医嘱",
+        "text": "【占位】老年人肝肾功能可能减退，宜在医师指导下减量使用。"
+      },
+      {
+        "group": "肝功能不全",
+        "level": "慎用",
+        "text": "【占位】肝功能不全者应在医师指导下使用。"
+      },
+      {
+        "group": "肾功能不全",
+        "level": "慎用",
+        "text": "【占位】肾功能不全者应在医师指导下使用。"
+      },
+      {
+        "group": "驾驶员及机械操作者",
+        "level": "慎用",
+        "text": "【占位】本品可能引起嗜睡，服药后不宜驾驶或操作机械。"
+      }
+    ],
+    "sections": [
+      {
+        "code": "ingredients",
+        "title": "成份",
+        "text": "【占位】本品主要成分为示例成分C。辅料为示例辅料。"
+      },
+      {
+        "code": "indications",
+        "title": "适应症",
+        "text": "【占位】用于演示过敏相关症状的查询流程，如打喷嚏、流涕、皮肤瘙痒。"
+      },
+      {
+        "code": "usage",
+        "title": "用法用量",
+        "text": "【占位】口服。成人一次 1 片，一日 1 次。"
+      },
+      {
+        "code": "adverse",
+        "title": "不良反应",
+        "text": "【占位】可能出现嗜睡、口干、乏力。"
+      },
+      {
+        "code": "contraindication",
+        "title": "禁忌",
+        "text": "【占位】对本品过敏者禁用；青光眼患者慎用。"
+      },
+      {
+        "code": "precaution",
+        "title": "注意事项",
+        "text": "【占位】服药期间避免饮酒。 【占位】服药后不宜驾驶或操作机械。"
+      },
+      {
+        "code": "population",
+        "title": "特殊人群用药",
+        "text": "【占位】参见详情页“特殊人群”卡片，内容为演示文本。"
+      },
+      {
+        "code": "interaction",
+        "title": "药物相互作用",
+        "text": "【占位】与其他药物同时使用可能发生相互作用，详情请咨询医师或药师。"
+      },
+      {
+        "code": "storage",
+        "title": "贮藏",
+        "text": "【占位】密封，避光保存。"
+      },
+      {
+        "code": "shelfLife",
+        "title": "有效期",
+        "text": "24 个月"
+      }
+    ],
+    "source": {
+      "name": "演示数据集（非真实药品信息）",
+      "version": "v0.1-demo",
+      "updatedAt": "2026-11-01"
+    }
+  },
+  {
+    "approvalNo": "DEMO-RX-0008",
+    "genericName": "示例抗菌胶囊",
+    "tradeName": "演示牌",
+    "dosageForm": "胶囊剂",
+    "spec": "0.1g×12粒",
+    "manufacturer": "示例生物（演示）有限公司",
+    "drugType": "Rx",
+    "isOtc": false,
+    "popularity": 350,
+    "ingredients": [
+      "示例成分F"
+    ],
+    "l1Summary": "用于敏感菌引起的感染（演示用，须凭处方）。",
+    "indications": "【占位】用于演示抗感染用药信息的查询流程。",
+    "usageDosage": "【占位】口服。一次 1 粒，一日 2 次，疗程遵医嘱。",
+    "adverseReactions": "【占位】可能出现恶心、腹泻、皮疹。",
+    "contraindications": "【占位】对本品或其他同类抗菌药过敏者禁用。",
+    "precautions": [
+      "【占位】必须按医嘱完成整个疗程，不可自行停药。",
+      "【占位】抗菌药对病毒性感冒无效。"
+    ],
+    "keywords": [
+      "感染",
+      "抗菌",
+      "消炎",
+      "抗生素"
+    ],
+    "storage": "【占位】密封，凉暗干燥处保存。",
+    "shelfLife": "24 个月",
+    "warnings": [
+      {
+        "level": "danger",
+        "title": "处方药 · 禁止自行使用",
+        "text": "【占位】抗菌药须凭医师处方使用，滥用会导致耐药。"
+      }
+    ],
+    "barcode": "6900000000083",
+    "populations": [
+      {
+        "group": "孕妇及哺乳期妇女",
+        "level": "禁用",
+        "text": "【占位】妊娠期及哺乳期妇女禁用，具体请咨询医师。"
+      },
+      {
+        "group": "儿童",
+        "level": "遵医嘱",
+        "text": "【占位】儿童用药需由医师根据年龄、体重确定剂量。"
+      },
+      {
+        "group": "老年人",
+        "level": "遵医嘱",
+        "text": "【占位】老年人肝肾功能可能减退，宜在医师指导下减量使用。"
+      },
+      {
+        "group": "肝功能不全",
+        "level": "慎用",
+        "text": "【占位】肝功能不全者应在医师指导下使用。"
+      },
+      {
+        "group": "肾功能不全",
+        "level": "慎用",
+        "text": "【占位】肾功能不全者应在医师指导下使用。"
+      },
+      {
+        "group": "驾驶员及机械操作者",
+        "level": "可用",
+        "text": "【占位】常规剂量下一般不影响驾驶，如出现头晕请避免驾驶。"
+      }
+    ],
+    "sections": [
+      {
+        "code": "ingredients",
+        "title": "成份",
+        "text": "【占位】本品主要成分为示例成分F。辅料为示例辅料。"
+      },
+      {
+        "code": "indications",
+        "title": "适应症",
+        "text": "【占位】用于演示抗感染用药信息的查询流程。"
+      },
+      {
+        "code": "usage",
+        "title": "用法用量",
+        "text": "【占位】口服。一次 1 粒，一日 2 次，疗程遵医嘱。"
+      },
+      {
+        "code": "adverse",
+        "title": "不良反应",
+        "text": "【占位】可能出现恶心、腹泻、皮疹。"
+      },
+      {
+        "code": "contraindication",
+        "title": "禁忌",
+        "text": "【占位】对本品或其他同类抗菌药过敏者禁用。"
+      },
+      {
+        "code": "precaution",
+        "title": "注意事项",
+        "text": "【占位】必须按医嘱完成整个疗程，不可自行停药。 【占位】抗菌药对病毒性感冒无效。"
+      },
+      {
+        "code": "population",
+        "title": "特殊人群用药",
+        "text": "【占位】参见详情页“特殊人群”卡片，内容为演示文本。"
+      },
+      {
+        "code": "interaction",
+        "title": "药物相互作用",
+        "text": "【占位】与其他药物同时使用可能发生相互作用，详情请咨询医师或药师。"
+      },
+      {
+        "code": "storage",
+        "title": "贮藏",
+        "text": "【占位】密封，凉暗干燥处保存。"
+      },
+      {
+        "code": "shelfLife",
+        "title": "有效期",
+        "text": "24 个月"
+      }
+    ],
+    "source": {
+      "name": "演示数据集（非真实药品信息）",
+      "version": "v0.1-demo",
+      "updatedAt": "2026-11-01"
+    }
+  },
+  {
+    "approvalNo": "DEMO-OTC-0009",
+    "genericName": "示例儿童退热滴剂",
+    "tradeName": "演示牌",
+    "dosageForm": "滴剂",
+    "spec": "15ml",
+    "manufacturer": "示例儿童制药（演示）有限公司",
+    "drugType": "OTC甲",
+    "isOtc": true,
+    "popularity": 720,
+    "ingredients": [
+      "示例成分B"
+    ],
+    "l1Summary": "用于儿童普通感冒引起的发热（演示用）。",
+    "indications": "【占位】用于演示儿童发热用药信息的查询流程。",
+    "usageDosage": "【占位】口服。按体重计算剂量，具体用量请严格遵照说明书或医师指导。",
+    "adverseReactions": "【占位】偶见皮疹、胃肠不适。",
+    "contraindications": "【占位】对本品过敏者禁用。",
+    "precautions": [
+      "【占位】儿童用药剂量必须按体重计算，不可按成人剂量减半估算。",
+      "【占位】请放置在儿童不能接触的地方。"
+    ],
+    "keywords": [
+      "儿童",
+      "宝宝",
+      "发热",
+      "退烧",
+      "退热"
+    ],
+    "storage": "【占位】密封，避光保存。",
+    "shelfLife": "24 个月",
+    "warnings": [
+      {
+        "level": "danger",
+        "title": "儿童剂量需精确",
+        "text": "【占位】儿童剂量应按体重计算，建议使用随附量具，并咨询医师或药师。"
+      }
+    ],
+    "barcode": "6900000000090",
+    "populations": [
+      {
+        "group": "孕妇及哺乳期妇女",
+        "level": "慎用",
+        "text": "【占位】孕妇及哺乳期妇女应在医师指导下使用。"
+      },
+      {
+        "group": "儿童",
+        "level": "遵医嘱",
+        "text": "【占位】儿童用药需由医师根据年龄、体重确定剂量。"
+      },
+      {
+        "group": "老年人",
+        "level": "遵医嘱",
+        "text": "【占位】老年人肝肾功能可能减退，宜在医师指导下减量使用。"
+      },
+      {
+        "group": "肝功能不全",
+        "level": "慎用",
+        "text": "【占位】肝功能不全者应在医师指导下使用。"
+      },
+      {
+        "group": "肾功能不全",
+        "level": "慎用",
+        "text": "【占位】肾功能不全者应在医师指导下使用。"
+      },
+      {
+        "group": "驾驶员及机械操作者",
+        "level": "可用",
+        "text": "【占位】常规剂量下一般不影响驾驶，如出现头晕请避免驾驶。"
+      }
+    ],
+    "sections": [
+      {
+        "code": "ingredients",
+        "title": "成份",
+        "text": "【占位】本品主要成分为示例成分B。辅料为示例辅料。"
+      },
+      {
+        "code": "indications",
+        "title": "适应症",
+        "text": "【占位】用于演示儿童发热用药信息的查询流程。"
+      },
+      {
+        "code": "usage",
+        "title": "用法用量",
+        "text": "【占位】口服。按体重计算剂量，具体用量请严格遵照说明书或医师指导。"
+      },
+      {
+        "code": "adverse",
+        "title": "不良反应",
+        "text": "【占位】偶见皮疹、胃肠不适。"
+      },
+      {
+        "code": "contraindication",
+        "title": "禁忌",
+        "text": "【占位】对本品过敏者禁用。"
+      },
+      {
+        "code": "precaution",
+        "title": "注意事项",
+        "text": "【占位】儿童用药剂量必须按体重计算，不可按成人剂量减半估算。 【占位】请放置在儿童不能接触的地方。"
+      },
+      {
+        "code": "population",
+        "title": "特殊人群用药",
+        "text": "【占位】参见详情页“特殊人群”卡片，内容为演示文本。"
+      },
+      {
+        "code": "interaction",
+        "title": "药物相互作用",
+        "text": "【占位】与其他药物同时使用可能发生相互作用，详情请咨询医师或药师。"
+      },
+      {
+        "code": "storage",
+        "title": "贮藏",
+        "text": "【占位】密封，避光保存。"
+      },
+      {
+        "code": "shelfLife",
+        "title": "有效期",
+        "text": "24 个月"
+      }
+    ],
+    "source": {
+      "name": "演示数据集（非真实药品信息）",
+      "version": "v0.1-demo",
+      "updatedAt": "2026-11-01"
+    }
+  },
+  {
+    "approvalNo": "DEMO-OTC-0010",
+    "genericName": "示例维生素C片",
+    "tradeName": "演示牌",
+    "dosageForm": "片剂",
+    "spec": "100mg×100片",
+    "manufacturer": "示例健康（演示）有限公司",
+    "drugType": "OTC乙",
+    "isOtc": true,
+    "popularity": 300,
+    "ingredients": [
+      "示例成分G"
+    ],
+    "l1Summary": "用于预防和治疗维生素 C 缺乏症。",
+    "indications": "【占位】用于演示维生素补充相关信息的查询流程。",
+    "usageDosage": "【占位】口服。成人一次 1 片，一日 1~3 次。",
+    "adverseReactions": "【占位】长期大量服用可能引起腹泻、尿路结石。",
+    "contraindications": "【占位】对本品过敏者禁用。",
+    "precautions": [
+      "【占位】不宜长期过量服用。",
+      "【占位】如正在服用其他药物，请咨询医师或药师。"
+    ],
+    "keywords": [
+      "维生素",
+      "维C",
+      "营养",
+      "缺乏"
+    ],
+    "storage": "【占位】密封，避光保存。",
+    "shelfLife": "24 个月",
+    "warnings": [],
+    "barcode": "6900000000106",
+    "populations": [
+      {
+        "group": "孕妇及哺乳期妇女",
+        "level": "慎用",
+        "text": "【占位】孕妇及哺乳期妇女应在医师指导下使用。"
+      },
+      {
+        "group": "儿童",
+        "level": "遵医嘱",
+        "text": "【占位】儿童用药需由医师根据年龄、体重确定剂量。"
+      },
+      {
+        "group": "老年人",
+        "level": "遵医嘱",
+        "text": "【占位】老年人肝肾功能可能减退，宜在医师指导下减量使用。"
+      },
+      {
+        "group": "肝功能不全",
+        "level": "慎用",
+        "text": "【占位】肝功能不全者应在医师指导下使用。"
+      },
+      {
+        "group": "肾功能不全",
+        "level": "慎用",
+        "text": "【占位】肾功能不全者应在医师指导下使用。"
+      },
+      {
+        "group": "驾驶员及机械操作者",
+        "level": "可用",
+        "text": "【占位】常规剂量下一般不影响驾驶，如出现头晕请避免驾驶。"
+      }
+    ],
+    "sections": [
+      {
+        "code": "ingredients",
+        "title": "成份",
+        "text": "【占位】本品主要成分为示例成分G。辅料为示例辅料。"
+      },
+      {
+        "code": "indications",
+        "title": "适应症",
+        "text": "【占位】用于演示维生素补充相关信息的查询流程。"
+      },
+      {
+        "code": "usage",
+        "title": "用法用量",
+        "text": "【占位】口服。成人一次 1 片，一日 1~3 次。"
+      },
+      {
+        "code": "adverse",
+        "title": "不良反应",
+        "text": "【占位】长期大量服用可能引起腹泻、尿路结石。"
+      },
+      {
+        "code": "contraindication",
+        "title": "禁忌",
+        "text": "【占位】对本品过敏者禁用。"
+      },
+      {
+        "code": "precaution",
+        "title": "注意事项",
+        "text": "【占位】不宜长期过量服用。 【占位】如正在服用其他药物，请咨询医师或药师。"
+      },
+      {
+        "code": "population",
+        "title": "特殊人群用药",
+        "text": "【占位】参见详情页“特殊人群”卡片，内容为演示文本。"
+      },
+      {
+        "code": "interaction",
+        "title": "药物相互作用",
+        "text": "【占位】与其他药物同时使用可能发生相互作用，详情请咨询医师或药师。"
+      },
+      {
+        "code": "storage",
+        "title": "贮藏",
+        "text": "【占位】密封，避光保存。"
+      },
+      {
+        "code": "shelfLife",
+        "title": "有效期",
+        "text": "24 个月"
+      }
+    ],
+    "source": {
+      "name": "演示数据集（非真实药品信息）",
+      "version": "v0.1-demo",
+      "updatedAt": "2026-11-01"
+    }
+  },
+  {
+    "approvalNo": "DEMO-RX-0011",
+    "genericName": "示例安神片",
+    "tradeName": "演示牌",
+    "dosageForm": "片剂",
+    "spec": "0.4g×20片",
+    "manufacturer": "示例中药（演示）有限公司",
+    "drugType": "Rx",
+    "isOtc": false,
+    "popularity": 260,
+    "ingredients": [
+      "示例成分A"
+    ],
+    "l1Summary": "用于失眠、心神不宁的辅助治疗（演示用）。",
+    "indications": "【占位】用于演示失眠相关用药信息的查询流程。",
+    "usageDosage": "【占位】口服。一次 2 片，一日 2 次，或遵医嘱。",
+    "adverseReactions": "【占位】偶见头晕、乏力。",
+    "contraindications": "【占位】对本品过敏者禁用；孕妇禁用。",
+    "precautions": [
+      "【占位】服药期间不宜饮酒。",
+      "【占位】不可与镇静催眠类药物自行合用。"
+    ],
+    "keywords": [
+      "失眠",
+      "睡不着",
+      "安神",
+      "睡眠"
+    ],
+    "storage": "【占位】密封保存。",
+    "shelfLife": "36 个月",
+    "warnings": [
+      {
+        "level": "danger",
+        "title": "处方药",
+        "text": "【占位】本品为处方药，须在医师指导下使用。"
+      }
+    ],
+    "barcode": "6900000000113",
+    "populations": [
+      {
+        "group": "孕妇及哺乳期妇女",
+        "level": "禁用",
+        "text": "【占位】妊娠期及哺乳期妇女禁用，具体请咨询医师。"
+      },
+      {
+        "group": "儿童",
+        "level": "遵医嘱",
+        "text": "【占位】儿童用药需由医师根据年龄、体重确定剂量。"
+      },
+      {
+        "group": "老年人",
+        "level": "遵医嘱",
+        "text": "【占位】老年人肝肾功能可能减退，宜在医师指导下减量使用。"
+      },
+      {
+        "group": "肝功能不全",
+        "level": "慎用",
+        "text": "【占位】肝功能不全者应在医师指导下使用。"
+      },
+      {
+        "group": "肾功能不全",
+        "level": "慎用",
+        "text": "【占位】肾功能不全者应在医师指导下使用。"
+      },
+      {
+        "group": "驾驶员及机械操作者",
+        "level": "可用",
+        "text": "【占位】常规剂量下一般不影响驾驶，如出现头晕请避免驾驶。"
+      }
+    ],
+    "sections": [
+      {
+        "code": "ingredients",
+        "title": "成份",
+        "text": "【占位】本品主要成分为示例成分A。辅料为示例辅料。"
+      },
+      {
+        "code": "indications",
+        "title": "适应症",
+        "text": "【占位】用于演示失眠相关用药信息的查询流程。"
+      },
+      {
+        "code": "usage",
+        "title": "用法用量",
+        "text": "【占位】口服。一次 2 片，一日 2 次，或遵医嘱。"
+      },
+      {
+        "code": "adverse",
+        "title": "不良反应",
+        "text": "【占位】偶见头晕、乏力。"
+      },
+      {
+        "code": "contraindication",
+        "title": "禁忌",
+        "text": "【占位】对本品过敏者禁用；孕妇禁用。"
+      },
+      {
+        "code": "precaution",
+        "title": "注意事项",
+        "text": "【占位】服药期间不宜饮酒。 【占位】不可与镇静催眠类药物自行合用。"
+      },
+      {
+        "code": "population",
+        "title": "特殊人群用药",
+        "text": "【占位】参见详情页“特殊人群”卡片，内容为演示文本。"
+      },
+      {
+        "code": "interaction",
+        "title": "药物相互作用",
+        "text": "【占位】与其他药物同时使用可能发生相互作用，详情请咨询医师或药师。"
+      },
+      {
+        "code": "storage",
+        "title": "贮藏",
+        "text": "【占位】密封保存。"
+      },
+      {
+        "code": "shelfLife",
+        "title": "有效期",
+        "text": "36 个月"
+      }
+    ],
+    "source": {
+      "name": "演示数据集（非真实药品信息）",
+      "version": "v0.1-demo",
+      "updatedAt": "2026-11-01"
+    }
+  },
+  {
+    "approvalNo": "DEMO-OTC-0012",
+    "genericName": "示例外用消炎膏",
+    "tradeName": "演示牌",
+    "dosageForm": "软膏剂",
+    "spec": "10g",
+    "manufacturer": "示例健康（演示）有限公司",
+    "drugType": "OTC乙",
+    "isOtc": true,
+    "popularity": 240,
+    "ingredients": [
+      "示例成分H"
+    ],
+    "l1Summary": "用于蚊虫叮咬、轻度皮肤炎症的外用护理。",
+    "indications": "【占位】用于演示外用皮肤用药信息的查询流程。",
+    "usageDosage": "【占位】外用。取适量涂于患处，一日 2~3 次。",
+    "adverseReactions": "【占位】偶见局部皮肤刺激、瘙痒。",
+    "contraindications": "【占位】对本品过敏者禁用；破损皮肤及黏膜禁用。",
+    "precautions": [
+      "【占位】仅供外用，切勿口服。",
+      "【占位】避免接触眼睛和其他黏膜。"
+    ],
+    "keywords": [
+      "外用",
+      "皮肤",
+      "蚊虫叮咬",
+      "消炎",
+      "止痒"
+    ],
+    "storage": "【占位】密封，阴凉处保存。",
+    "shelfLife": "24 个月",
+    "warnings": [
+      {
+        "level": "info",
+        "title": "仅限外用",
+        "text": "【占位】本品仅供外用，不得口服。"
+      }
+    ],
+    "barcode": "6900000000120",
+    "populations": [
+      {
+        "group": "孕妇及哺乳期妇女",
+        "level": "慎用",
+        "text": "【占位】孕妇及哺乳期妇女应在医师指导下使用。"
+      },
+      {
+        "group": "儿童",
+        "level": "遵医嘱",
+        "text": "【占位】儿童用药需由医师根据年龄、体重确定剂量。"
+      },
+      {
+        "group": "老年人",
+        "level": "遵医嘱",
+        "text": "【占位】老年人肝肾功能可能减退，宜在医师指导下减量使用。"
+      },
+      {
+        "group": "肝功能不全",
+        "level": "慎用",
+        "text": "【占位】肝功能不全者应在医师指导下使用。"
+      },
+      {
+        "group": "肾功能不全",
+        "level": "慎用",
+        "text": "【占位】肾功能不全者应在医师指导下使用。"
+      },
+      {
+        "group": "驾驶员及机械操作者",
+        "level": "可用",
+        "text": "【占位】常规剂量下一般不影响驾驶，如出现头晕请避免驾驶。"
+      }
+    ],
+    "sections": [
+      {
+        "code": "ingredients",
+        "title": "成份",
+        "text": "【占位】本品主要成分为示例成分H。辅料为示例辅料。"
+      },
+      {
+        "code": "indications",
+        "title": "适应症",
+        "text": "【占位】用于演示外用皮肤用药信息的查询流程。"
+      },
+      {
+        "code": "usage",
+        "title": "用法用量",
+        "text": "【占位】外用。取适量涂于患处，一日 2~3 次。"
+      },
+      {
+        "code": "adverse",
+        "title": "不良反应",
+        "text": "【占位】偶见局部皮肤刺激、瘙痒。"
+      },
+      {
+        "code": "contraindication",
+        "title": "禁忌",
+        "text": "【占位】对本品过敏者禁用；破损皮肤及黏膜禁用。"
+      },
+      {
+        "code": "precaution",
+        "title": "注意事项",
+        "text": "【占位】仅供外用，切勿口服。 【占位】避免接触眼睛和其他黏膜。"
+      },
+      {
+        "code": "population",
+        "title": "特殊人群用药",
+        "text": "【占位】参见详情页“特殊人群”卡片，内容为演示文本。"
+      },
+      {
+        "code": "interaction",
+        "title": "药物相互作用",
+        "text": "【占位】与其他药物同时使用可能发生相互作用，详情请咨询医师或药师。"
+      },
+      {
+        "code": "storage",
+        "title": "贮藏",
+        "text": "【占位】密封，阴凉处保存。"
+      },
+      {
+        "code": "shelfLife",
+        "title": "有效期",
+        "text": "24 个月"
+      }
+    ],
+    "source": {
+      "name": "演示数据集（非真实药品信息）",
+      "version": "v0.1-demo",
+      "updatedAt": "2026-11-01"
+    }
+  }
+]

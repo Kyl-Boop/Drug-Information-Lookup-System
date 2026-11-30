@@ -1,0 +1,8 @@
+node_modules/
+dist/
+apps/api/data/*.db
+apps/api/data/*.db-journal
+apps/api/data/*.db-wal
+.tmp/
+*.log
+.DS_Store

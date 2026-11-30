@@ -1,0 +1,26 @@
+[
+  {
+    "ingredientA": "示例成分A",
+    "ingredientB": "示例成分C",
+    "severity": "moderate",
+    "title": "可能增强镇静作用",
+    "advice": "【占位】两者合用可能加重嗜睡，建议避免同时服用，必要时咨询医师。",
+    "source": "演示数据"
+  },
+  {
+    "ingredientA": "示例成分B",
+    "ingredientB": "示例成分D",
+    "severity": "major",
+    "title": "可能增加出血风险",
+    "advice": "【占位】合用可能增加出血风险，需在医师指导下使用并监测。",
+    "source": "演示数据"
+  },
+  {
+    "ingredientA": "示例成分E",
+    "ingredientB": "示例成分F",
+    "severity": "contraindicated",
+    "title": "禁止合用",
+    "advice": "【占位】两者存在配伍禁忌，禁止同时使用。",
+    "source": "演示数据"
+  }
+]
