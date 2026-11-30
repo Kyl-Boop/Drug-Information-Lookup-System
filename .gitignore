@@ -1,6 +1,7 @@
 node_modules/
 dist/
 apps/api/data/*.db
+apps/api/data/*.db-shm
 apps/api/data/*.db-journal
 apps/api/data/*.db-wal
 .tmp/
