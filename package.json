@@ -21,6 +21,7 @@
     "db:reset": "docker compose down -v && docker compose up -d db",
     "db:logs": "docker compose logs -f db",
     "db:psql": "docker compose exec db psql -U drug -d drug_info",
-    "db:migrate": "pnpm --filter @drug/api db:migrate"
+    "db:migrate": "pnpm --filter @drug/api db:migrate",
+    "db:import-demo": "pnpm --filter @drug/api db:import-demo"
   }
 }

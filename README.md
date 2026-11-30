@@ -91,6 +91,7 @@ pnpm start       # API 同时托管静态页面，访问 http://127.0.0.1:8787
 cp .env.example .env
 pnpm db:up       # 等价于 docker compose up -d db
 pnpm db:migrate  # 建表 + 字典（可重复执行）
+pnpm db:import-demo  # 导入 12 条演示数据
 pnpm db:psql     # 进入 psql
 ~~~
 
@@ -111,6 +112,7 @@ pnpm db:psql     # 进入 psql
 | `pnpm db:reset` | 删除数据卷并重建（会清空数据） |
 | `pnpm db:psql` | 进入数据库容器执行 psql |
 | `pnpm db:migrate` | 执行 db/migrations 下未应用的迁移 |
+| `pnpm db:import-demo` | 把演示数据导入规范化表（可重复执行） |
 
 ## 持续集成
 

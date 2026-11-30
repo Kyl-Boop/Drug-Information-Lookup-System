@@ -130,7 +130,8 @@
       "name": "演示数据集（非真实药品信息）",
       "version": "v0.1-demo",
       "updatedAt": "2026-11-01"
-    }
+    },
+    "drugClass": 1
   },
   {
     "approvalNo": "DEMO-OTC-0002",
@@ -261,7 +262,8 @@
       "name": "演示数据集（非真实药品信息）",
       "version": "v0.1-demo",
       "updatedAt": "2026-11-01"
-    }
+    },
+    "drugClass": 1
   },
   {
     "approvalNo": "DEMO-OTC-0003",
@@ -389,7 +391,8 @@
       "name": "演示数据集（非真实药品信息）",
       "version": "v0.1-demo",
       "updatedAt": "2026-11-01"
-    }
+    },
+    "drugClass": 1
   },
   {
     "approvalNo": "DEMO-RX-0004",
@@ -516,7 +519,8 @@
       "name": "演示数据集（非真实药品信息）",
       "version": "v0.1-demo",
       "updatedAt": "2026-11-01"
-    }
+    },
+    "drugClass": 1
   },
   {
     "approvalNo": "DEMO-RX-0005",
@@ -644,7 +648,8 @@
       "name": "演示数据集（非真实药品信息）",
       "version": "v0.1-demo",
       "updatedAt": "2026-11-01"
-    }
+    },
+    "drugClass": 1
   },
   {
     "approvalNo": "DEMO-OTC-0006",
@@ -773,7 +778,8 @@
       "name": "演示数据集（非真实药品信息）",
       "version": "v0.1-demo",
       "updatedAt": "2026-11-01"
-    }
+    },
+    "drugClass": 1
   },
   {
     "approvalNo": "DEMO-OTC-0007",
@@ -902,7 +908,8 @@
       "name": "演示数据集（非真实药品信息）",
       "version": "v0.1-demo",
       "updatedAt": "2026-11-01"
-    }
+    },
+    "drugClass": 1
   },
   {
     "approvalNo": "DEMO-RX-0008",
@@ -1030,7 +1037,8 @@
       "name": "演示数据集（非真实药品信息）",
       "version": "v0.1-demo",
       "updatedAt": "2026-11-01"
-    }
+    },
+    "drugClass": 1
   },
   {
     "approvalNo": "DEMO-OTC-0009",
@@ -1159,7 +1167,8 @@
       "name": "演示数据集（非真实药品信息）",
       "version": "v0.1-demo",
       "updatedAt": "2026-11-01"
-    }
+    },
+    "drugClass": 1
   },
   {
     "approvalNo": "DEMO-OTC-0010",
@@ -1281,7 +1290,8 @@
       "name": "演示数据集（非真实药品信息）",
       "version": "v0.1-demo",
       "updatedAt": "2026-11-01"
-    }
+    },
+    "drugClass": 1
   },
   {
     "approvalNo": "DEMO-RX-0011",
@@ -1409,7 +1419,8 @@
       "name": "演示数据集（非真实药品信息）",
       "version": "v0.1-demo",
       "updatedAt": "2026-11-01"
-    }
+    },
+    "drugClass": 2
   },
   {
     "approvalNo": "DEMO-OTC-0012",
@@ -1538,6 +1549,7 @@
       "name": "演示数据集（非真实药品信息）",
       "version": "v0.1-demo",
       "updatedAt": "2026-11-01"
-    }
+    },
+    "drugClass": 1
   }
 ]
