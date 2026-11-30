@@ -90,6 +90,9 @@ jobs:
       - name: Import demo data
         run: pnpm db:import-demo
 
+      - name: Import essential medicines catalog
+        run: pnpm db:import-catalog
+
       - name: Start API and run smoke tests
         env:
           PORT: 8787

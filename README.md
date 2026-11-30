@@ -70,7 +70,7 @@
 ~~~bash
 pnpm install
 # 先在 WSL 里启动数据库（见下方“数据库”一节）
-pnpm seed        # 迁移 + 导入 12 条演示数据
+pnpm seed        # 迁移 + 演示数据 + 基药目录
 pnpm dev         # 同时启动 API(8787) 与 H5(5173)
 ~~~
 
@@ -93,6 +93,7 @@ cp .env.example .env
 pnpm db:up       # 等价于 docker compose up -d db
 pnpm db:migrate  # 建表 + 字典（可重复执行）
 pnpm db:import-demo  # 导入 12 条演示数据
+pnpm db:import-catalog  # 导入 2026 版基药目录 794 条
 pnpm db:psql     # 进入 psql
 ~~~
 
@@ -114,6 +115,7 @@ pnpm db:psql     # 进入 psql
 | `pnpm db:psql` | 进入数据库容器执行 psql |
 | `pnpm db:migrate` | 执行 db/migrations 下未应用的迁移 |
 | `pnpm db:import-demo` | 把演示数据导入规范化表（可重复执行） |
+| `pnpm db:import-catalog` | 导入国家基本药物目录（2026 版，794 条） |
 
 ## 持续集成
 
