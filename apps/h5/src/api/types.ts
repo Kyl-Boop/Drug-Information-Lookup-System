@@ -98,3 +98,32 @@ export interface Meta {
   hotKeywords: string[];
   stats: { drugs: number; interactions: number };
 }
+export interface CatalogEntry {
+  id: number;
+  part: number;
+  itemNo: number | null;
+  nameCn: string;
+  nameEn: string;
+  functionName: string;
+  dosage: string;
+  remark: string;
+  category: string;
+}
+
+export interface CatalogEdition {
+  year: number;
+  name: string;
+  documentNo: string;
+  effectiveDate: string;
+  sourceUrl: string;
+}
+
+export interface CatalogResult {
+  total: number;
+  page: number;
+  size: number;
+  hasMore: boolean;
+  stats: { all: number; chemical: number; patent: number; pieces: number };
+  edition: CatalogEdition;
+  items: CatalogEntry[];
+}

@@ -9,6 +9,7 @@ import { initRepository } from './domain/repository.ts';
 import { drugRoutes } from './routes/drugs.ts';
 import { interactionRoutes } from './routes/interactions.ts';
 import { metaRoutes } from './routes/meta.ts';
+import { catalogRoutes } from './routes/catalog.ts';
 
 const app = Fastify({
   logger: { level: process.env.LOG_LEVEL ?? 'info' }
@@ -29,6 +30,7 @@ app.setErrorHandler((error, request, reply) => {
 
 await app.register(async (api) => {
   await api.register(metaRoutes);
+  await api.register(catalogRoutes);
   await api.register(drugRoutes);
   await api.register(interactionRoutes);
 }, { prefix: '/api' });

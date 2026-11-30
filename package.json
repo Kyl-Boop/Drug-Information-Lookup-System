@@ -24,6 +24,8 @@
     "db:migrate": "pnpm --filter @drug/api db:migrate",
     "db:import-demo": "pnpm --filter @drug/api db:import-demo",
     "seed:sqlite": "pnpm --filter @drug/api seed",
-    "db:import-catalog": "pnpm --filter @drug/api db:import-catalog"
+    "db:import-catalog": "pnpm --filter @drug/api db:import-catalog",
+    "db:import-nmpa": "pnpm --filter @drug/api db:import-nmpa",
+    "db:map-catalog": "pnpm --filter @drug/api db:map-catalog"
   }
 }

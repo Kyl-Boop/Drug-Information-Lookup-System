@@ -63,13 +63,13 @@ function goSearch(value?: string): void {
           </span>
         </router-link>
 
-        <div class="quick-card quick-card--disabled" aria-disabled="true">
-          <span class="quick-icon"><AppIcon name="pill" :size="21" /></span>
+        <router-link to="/catalog" class="quick-card">
+          <span class="quick-icon"><AppIcon name="book" :size="21" /></span>
           <span>
-            <span class="quick-title">家庭药箱<span class="quick-badge">规划中</span></span>
-            <span class="quick-sub">整理 · 提醒</span>
+            <span class="quick-title">基药目录</span>
+            <span class="quick-sub">2026 版 · 794 种</span>
           </span>
-        </div>
+        </router-link>
       </div>
 
       <section class="section">

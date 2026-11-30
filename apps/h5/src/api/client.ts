@@ -1,5 +1,5 @@
 import type {
-  ApiEnvelope, DrugDetail, DrugListEntry, InteractionResult, Meta, SearchResult
+  ApiEnvelope, CatalogResult, DrugDetail, DrugListEntry, InteractionResult, Meta, SearchResult
 } from './types.ts';
 
 const BASE = (import.meta.env.VITE_API_BASE as string | undefined) ?? '/api';
@@ -53,6 +53,15 @@ export const api = {
 
   listDrugs(): Promise<{ total: number; items: DrugListEntry[] }> {
     return request<{ total: number; items: DrugListEntry[] }>('/drugs');
+  },
+
+  catalog(params: { part?: number; q?: string; page?: number; size?: number } = {}): Promise<CatalogResult> {
+    const search = new URLSearchParams();
+    if (params.part) search.set('part', String(params.part));
+    if (params.q) search.set('q', params.q);
+    if (params.page) search.set('page', String(params.page));
+    if (params.size) search.set('size', String(params.size));
+    return request<CatalogResult>('/catalog?' + search.toString());
   },
 
   getDrug(approvalNo: string): Promise<DrugDetail> {

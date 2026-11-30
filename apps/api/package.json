@@ -10,7 +10,9 @@
     "typecheck": "tsc --noEmit",
     "db:migrate": "node scripts/migrate.ts",
     "db:import-demo": "node scripts/import-demo.ts",
-    "db:import-catalog": "node scripts/import-catalog.ts"
+    "db:import-catalog": "node scripts/import-catalog.ts",
+    "db:import-nmpa": "node scripts/import-nmpa.ts",
+    "db:map-catalog": "node scripts/map-catalog.ts"
   },
   "dependencies": {
     "@fastify/cors": "^10.0.1",

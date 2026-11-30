@@ -67,3 +67,14 @@ export interface SearchHit extends DrugSummary {
   score: number;
   matchedOn: string[];
 }
+export interface CatalogEntry {
+  id: number;
+  part: number;
+  itemNo: number | null;
+  nameCn: string;
+  nameEn: string;
+  functionName: string;
+  dosage: string;
+  remark: string;
+  category: string;
+}

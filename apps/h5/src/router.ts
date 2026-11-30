@@ -3,6 +3,7 @@ import HomeView from './views/HomeView.vue';
 import SearchView from './views/SearchView.vue';
 import DrugDetailView from './views/DrugDetailView.vue';
 import ScanView from './views/ScanView.vue';
+import CatalogView from './views/CatalogView.vue';
 import AboutView from './views/AboutView.vue';
 
 const TITLES: Record<string, string> = {
@@ -10,6 +11,7 @@ const TITLES: Record<string, string> = {
   search: '搜索结果 · 药明白',
   drug: '药品详情 · 药明白',
   scan: '扫码识药 · 药明白',
+  catalog: '基药目录 · 药明白',
   about: '关于与免责 · 药明白'
 };
 
@@ -20,6 +22,7 @@ export const router = createRouter({
     { path: '/search', name: 'search', component: SearchView },
     { path: '/drug/:approvalNo', name: 'drug', component: DrugDetailView },
     { path: '/scan', name: 'scan', component: ScanView },
+    { path: '/catalog', name: 'catalog', component: CatalogView },
     { path: '/about', name: 'about', component: AboutView },
     { path: '/:pathMatch(.*)*', redirect: '/' }
   ],

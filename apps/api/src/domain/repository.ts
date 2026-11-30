@@ -1,6 +1,6 @@
 import { getPool } from '../db/pg.ts';
 import type {
-  DrugDetail, DrugSummary, DrugType, InteractionRule, LeafletSection,
+  CatalogEntry, DrugDetail, DrugSummary, DrugType, InteractionRule, LeafletSection,
   SpecialPopulation, Warning
 } from '../domain/types.ts';
 
@@ -130,6 +130,7 @@ const SEVERITY: Record<number, InteractionRule['severity']> = {
 
 let cache: DrugRecord[] | null = null;
 let interactionCache: InteractionRule[] | null = null;
+let catalogCache: CatalogEntry[] | null = null;
 
 async function loadDrugs(): Promise<DrugRecord[]> {
   const pool = getPool();
@@ -180,15 +181,42 @@ async function loadInteractions(): Promise<InteractionRule[]> {
   }));
 }
 
+async function loadCatalog(): Promise<CatalogEntry[]> {
+  const pool = getPool();
+  const result = await pool.query(
+    'SELECT id, part, item_no, name_cn, name_en, function_name, dosage_text, remark, category_path ' +
+    'FROM catalog_entry WHERE catalog_type = 1 AND catalog_year = 2026 ' +
+    'ORDER BY part, item_no NULLS LAST'
+  );
+  return result.rows.map((row) => ({
+    id: Number(row.id),
+    part: Number(row.part),
+    itemNo: row.item_no === null ? null : Number(row.item_no),
+    nameCn: row.name_cn ?? '',
+    nameEn: row.name_en ?? '',
+    functionName: row.function_name ?? '',
+    dosage: row.dosage_text ?? '',
+    remark: row.remark ?? '',
+    category: row.category_path ?? ''
+  }));
+}
+
 export async function initRepository(): Promise<void> {
-  const [drugs, interactions] = await Promise.all([loadDrugs(), loadInteractions()]);
+  const [drugs, interactions, catalog] = await Promise.all([loadDrugs(), loadInteractions(), loadCatalog()]);
   cache = drugs;
   interactionCache = interactions;
+  catalogCache = catalog;
+}
+
+export function allCatalog(): CatalogEntry[] {
+  if (!catalogCache) throw new Error('repository 尚未初始化');
+  return catalogCache;
 }
 
 export function invalidateCache(): void {
   cache = null;
   interactionCache = null;
+  catalogCache = null;
 }
 
 export function allDrugs(): DrugRecord[] {
