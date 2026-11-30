@@ -15,6 +15,11 @@
     "start": "pnpm --filter @drug/api start",
     "seed": "pnpm --filter @drug/api seed",
     "typecheck": "pnpm -r typecheck",
-    "smoke": "node scripts/smoke.mjs"
+    "smoke": "node scripts/smoke.mjs",
+    "db:up": "docker compose up -d db",
+    "db:down": "docker compose down",
+    "db:reset": "docker compose down -v && docker compose up -d db",
+    "db:logs": "docker compose logs -f db",
+    "db:psql": "docker compose exec db psql -U drug -d drug_info"
   }
 }

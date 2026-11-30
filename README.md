@@ -27,7 +27,7 @@
 |---|---|---|
 | H5 | Vue 3 + Vite + TypeScript | 移动优先，单列 34rem 容器，桌面端居中 |
 | API | Fastify 5 + Node.js 原生 TypeScript | Node 24 直接运行 `.ts`，无需构建步骤 |
-| 数据 | SQLite（`node:sqlite`） | 零原生依赖，开箱即用；可平滑替换为 PostgreSQL |
+| 数据 | SQLite（演示）+ PostgreSQL 16 + pgvector（P0 起） | 演示零依赖；主数据与向量检索走 PostgreSQL |
 | 检索 | 内存索引 + 规则排序 | 数据量小；接真实数据后替换为 Elasticsearch |
 
 ## 目录结构
@@ -50,10 +50,15 @@
 │           ├── composables/    # 字号 / 对比度偏好
 │           ├── styles/         # 设计变量与全局样式
 │           └── views/          # 首页 / 搜索 / 详情 / 扫码 / 关于
+├── db/init/                    # PostgreSQL 初始化脚本（扩展）
 ├── data/                       # （预留）采集与清洗流水线
 ├── docs/
 │   ├── 架构设计.md
+│   ├── 数据库设计.md
+│   ├── 开发环境.md
+│   ├── 功能清单.md
 │   └── screenshots/
+├── compose.yaml                # PostgreSQL 16 + pgvector 本地环境
 └── pnpm-workspace.yaml
 ~~~
 
@@ -76,6 +81,17 @@ pnpm build       # 构建 H5 到 apps/h5/dist
 pnpm start       # API 同时托管静态页面，访问 http://127.0.0.1:8787
 ~~~
 
+### 数据库（PostgreSQL 16 + pgvector）
+
+当前 API 仍读 SQLite；PostgreSQL 用于 P0 迁移，环境已写在 `compose.yaml`。
+需先在 WSL2 中安装 Docker Engine，完整步骤见 [docs/开发环境.md](docs/开发环境.md)。
+
+~~~bash
+cp .env.example .env
+pnpm db:up       # 等价于 docker compose up -d db
+pnpm db:psql     # 进入 psql
+~~~
+
 常用命令：
 
 | 命令 | 作用 |
@@ -88,6 +104,10 @@ pnpm start       # API 同时托管静态页面，访问 http://127.0.0.1:8787
 | `pnpm start` | 生产模式启动（API + 静态站点） |
 | `pnpm typecheck` | API 用 tsc、H5 用 vue-tsc 做类型检查 |
 | `pnpm smoke` | 对已启动的 API 跑接口冒烟测试 |
+| `pnpm db:up` | 启动 PostgreSQL 容器（需 Docker） |
+| `pnpm db:down` | 停止数据库（保留数据卷） |
+| `pnpm db:reset` | 删除数据卷并重建（会清空数据） |
+| `pnpm db:psql` | 进入数据库容器执行 psql |
 
 ## 持续集成
 

@@ -1,0 +1,35 @@
+name: drug-info
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: drug-info-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-drug}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-drug_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-drug_info}
+      TZ: Asia/Shanghai
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+    command:
+      - postgres
+      - -c
+      - shared_buffers=256MB
+      - -c
+      - max_connections=100
+      - -c
+      - log_min_duration_statement=500
+    shm_size: 256mb
+
+volumes:
+  pgdata:

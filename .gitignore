@@ -1,4 +1,7 @@
 node_modules/
+.env
+.env.*
+!.env.example
 dist/
 apps/api/data/*.db
 apps/api/data/*.db-shm
