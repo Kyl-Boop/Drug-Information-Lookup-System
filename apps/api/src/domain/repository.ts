@@ -1,4 +1,4 @@
-import { getDb } from '../db/index.ts';
+import { getPool } from '../db/pg.ts';
 import type {
   DrugDetail, DrugSummary, DrugType, InteractionRule, LeafletSection,
   SpecialPopulation, Warning
@@ -12,31 +12,32 @@ interface DrugRow {
   spec: string;
   manufacturer: string;
   drug_type: string;
-  is_otc: number;
+  is_otc: boolean;
   barcode: string;
   l1_summary: string;
   indications: string;
   usage_dosage: string;
   adverse_reactions: string;
   contraindications: string;
-  precautions: string;
-  special_populations: string;
-  warnings: string;
-  ingredients: string;
-  original_sections: string;
-  keywords: string;
+  precautions: unknown;
+  special_populations: unknown;
+  warnings: unknown;
+  ingredients: unknown;
+  original_sections: unknown;
+  keywords: unknown;
   storage: string;
   shelf_life: string;
   source_name: string;
   source_version: string;
   source_updated_at: string;
   popularity: number;
+  status: string;
 }
 
 interface AliasRow {
   approval_no: string;
   alias: string;
-  kind: string;
+  alias_type: number;
   pinyin: string;
   initials: string;
 }
@@ -44,16 +45,20 @@ interface AliasRow {
 export interface DrugRecord extends DrugDetail {
   keywords: string[];
   popularity: number;
-  aliases: AliasRow[];
+  aliases: { approval_no: string; alias: string; kind: string; pinyin: string; initials: string }[];
 }
 
-function parseJson<T>(raw: string, fallback: T): T {
-  try {
-    const value = JSON.parse(raw);
-    return (value ?? fallback) as T;
-  } catch {
-    return fallback;
+function toArray<T>(value: unknown): T[] {
+  if (Array.isArray(value)) return value as T[];
+  if (typeof value === 'string') {
+    try {
+      const parsed = JSON.parse(value);
+      return Array.isArray(parsed) ? (parsed as T[]) : [];
+    } catch {
+      return [];
+    }
   }
+  return [];
 }
 
 function toDrugType(raw: string): DrugType {
@@ -61,7 +66,15 @@ function toDrugType(raw: string): DrugType {
   return '其他';
 }
 
-function mapRow(row: DrugRow, aliases: AliasRow[]): DrugRecord {
+function buildTags(d: { drugType: DrugType; isOtc: boolean; dosageForm: string }): string[] {
+  const tags: string[] = [d.drugType];
+  tags.push(d.isOtc ? '非处方药' : '处方药');
+  if (d.dosageForm) tags.push(d.dosageForm);
+  return tags;
+}
+
+function mapRow(row: DrugRow, aliases: DrugRecord['aliases']): DrugRecord {
+  const drugType = toDrugType(row.drug_type);
   const detail: DrugRecord = {
     approvalNo: row.approval_no,
     genericName: row.generic_name,
@@ -69,58 +82,118 @@ function mapRow(row: DrugRow, aliases: AliasRow[]): DrugRecord {
     dosageForm: row.dosage_form,
     spec: row.spec,
     manufacturer: row.manufacturer,
-    drugType: toDrugType(row.drug_type),
-    isOtc: Number(row.is_otc) === 1,
+    drugType,
+    isOtc: Boolean(row.is_otc),
     l1Summary: row.l1_summary,
     tags: [],
     barcode: row.barcode,
-    ingredients: parseJson<string[]>(row.ingredients, []),
+    ingredients: toArray<string>(row.ingredients),
     indications: row.indications,
     usageDosage: row.usage_dosage,
     adverseReactions: row.adverse_reactions,
     contraindications: row.contraindications,
-    precautions: parseJson<string[]>(row.precautions, []),
-    specialPopulations: parseJson<SpecialPopulation[]>(row.special_populations, []),
-    warnings: parseJson<Warning[]>(row.warnings, []),
+    precautions: toArray<string>(row.precautions),
+    specialPopulations: toArray<SpecialPopulation>(row.special_populations),
+    warnings: toArray<Warning>(row.warnings),
     storage: row.storage,
     shelfLife: row.shelf_life,
-    source: { name: row.source_name, version: row.source_version, updatedAt: row.source_updated_at },
-    originalSections: parseJson<LeafletSection[]>(row.original_sections, []),
-    keywords: parseJson<string[]>(row.keywords, []),
-    popularity: Number(row.popularity),
+    source: {
+      name: row.source_name,
+      version: row.source_version,
+      updatedAt: row.source_updated_at
+    },
+    originalSections: toArray<LeafletSection>(row.original_sections),
+    keywords: toArray<string>(row.keywords),
+    popularity: Number(row.popularity ?? 0),
     aliases
   };
   detail.tags = buildTags(detail);
   return detail;
 }
 
-function buildTags(d: DrugRecord): string[] {
-  const tags: string[] = [d.drugType];
-  if (d.isOtc) tags.push('非处方药');
-  else tags.push('处方药');
-  if (d.dosageForm) tags.push(d.dosageForm);
-  return tags;
-}
+const ALIAS_KIND: Record<number, string> = {
+  1: 'generic',
+  2: 'trade',
+  3: 'colloquial',
+  4: 'english',
+  5: 'misspelling',
+  6: 'keyword'
+};
+
+const SEVERITY: Record<number, InteractionRule['severity']> = {
+  1: 'contraindicated',
+  2: 'major',
+  3: 'moderate',
+  4: 'minor',
+  9: 'unknown'
+};
 
 let cache: DrugRecord[] | null = null;
+let interactionCache: InteractionRule[] | null = null;
 
-export function allDrugs(): DrugRecord[] {
-  if (cache) return cache;
-  const db = getDb();
-  const rows = db.prepare("SELECT * FROM drugs WHERE status = 'active' ORDER BY popularity DESC").all() as unknown as DrugRow[];
-  const aliasRows = db.prepare('SELECT * FROM drug_aliases').all() as unknown as AliasRow[];
-  const byApproval = new Map<string, AliasRow[]>();
-  for (const a of aliasRows) {
-    const list = byApproval.get(a.approval_no) ?? [];
-    list.push(a);
-    byApproval.set(a.approval_no, list);
+async function loadDrugs(): Promise<DrugRecord[]> {
+  const pool = getPool();
+  const [drugResult, aliasResult] = await Promise.all([
+    pool.query('SELECT * FROM drugs ORDER BY popularity DESC'),
+    pool.query(
+      'SELECT dp.approval_no, a.alias, a.alias_type, a.pinyin, a.initials ' +
+      'FROM drug_alias a JOIN drug_product dp ON dp.id = a.drug_id ORDER BY a.id'
+    )
+  ]);
+
+  const byApproval = new Map<string, DrugRecord['aliases']>();
+  for (const alias of aliasResult.rows as AliasRow[]) {
+    const list = byApproval.get(alias.approval_no) ?? [];
+    list.push({
+      approval_no: alias.approval_no,
+      alias: alias.alias,
+      kind: ALIAS_KIND[Number(alias.alias_type)] ?? 'generic',
+      pinyin: alias.pinyin,
+      initials: alias.initials
+    });
+    byApproval.set(alias.approval_no, list);
   }
-  cache = rows.map((row) => mapRow(row, byApproval.get(row.approval_no) ?? []));
-  return cache;
+
+  return (drugResult.rows as DrugRow[]).map((row) => mapRow(row, byApproval.get(row.approval_no) ?? []));
+}
+
+async function loadInteractions(): Promise<InteractionRule[]> {
+  const pool = getPool();
+  const result = await pool.query(
+    'SELECT i.id, ia.inn_cn AS ingredient_a, ib.inn_cn AS ingredient_b, ' +
+    'i.severity, i.title, i.management, COALESCE(ds.name, \'\') AS source ' +
+    'FROM interaction i ' +
+    'JOIN ingredient ia ON ia.id = i.ingredient_a_id ' +
+    'JOIN ingredient ib ON ib.id = i.ingredient_b_id ' +
+    'LEFT JOIN data_source ds ON ds.id = i.source_id ' +
+    'WHERE i.subject_type = 1 AND i.review_status = 2 ORDER BY i.id'
+  );
+
+  return result.rows.map((row) => ({
+    id: Number(row.id),
+    ingredientA: row.ingredient_a,
+    ingredientB: row.ingredient_b,
+    severity: SEVERITY[Number(row.severity)] ?? 'unknown',
+    title: row.title ?? '相互作用',
+    advice: row.management ?? '',
+    source: row.source ?? ''
+  }));
+}
+
+export async function initRepository(): Promise<void> {
+  const [drugs, interactions] = await Promise.all([loadDrugs(), loadInteractions()]);
+  cache = drugs;
+  interactionCache = interactions;
 }
 
 export function invalidateCache(): void {
   cache = null;
+  interactionCache = null;
+}
+
+export function allDrugs(): DrugRecord[] {
+  if (!cache) throw new Error('repository 尚未初始化');
+  return cache;
 }
 
 export function findDrug(approvalNo: string): DrugRecord | null {
@@ -154,17 +227,6 @@ export function toDetail(d: DrugRecord): DrugDetail {
 }
 
 export function allInteractions(): InteractionRule[] {
-  const db = getDb();
-  const rows = db.prepare('SELECT * FROM interactions ORDER BY id').all() as unknown as {
-    id: number; ingredient_a: string; ingredient_b: string; severity: string; title: string; advice: string; source: string;
-  }[];
-  return rows.map((r) => ({
-    id: Number(r.id),
-    ingredientA: r.ingredient_a,
-    ingredientB: r.ingredient_b,
-    severity: r.severity as InteractionRule['severity'],
-    title: r.title,
-    advice: r.advice,
-    source: r.source
-  }));
+  if (!interactionCache) throw new Error('repository 尚未初始化');
+  return interactionCache;
 }

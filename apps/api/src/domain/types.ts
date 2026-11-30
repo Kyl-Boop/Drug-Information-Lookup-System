@@ -57,7 +57,7 @@ export interface InteractionRule {
   id: number;
   ingredientA: string;
   ingredientB: string;
-  severity: 'contraindicated' | 'major' | 'moderate';
+  severity: 'contraindicated' | 'major' | 'moderate' | 'minor' | 'unknown';
   title: string;
   advice: string;
   source: string;

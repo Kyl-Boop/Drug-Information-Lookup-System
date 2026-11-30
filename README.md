@@ -27,7 +27,7 @@
 |---|---|---|
 | H5 | Vue 3 + Vite + TypeScript | 移动优先，单列 34rem 容器，桌面端居中 |
 | API | Fastify 5 + Node.js 原生 TypeScript | Node 24 直接运行 `.ts`，无需构建步骤 |
-| 数据 | SQLite（演示）+ PostgreSQL 16 + pgvector（P0 起） | 演示零依赖；主数据与向量检索走 PostgreSQL |
+| 数据 | PostgreSQL 16 + pgvector | API 主库；SQLite 仅保留旧演示种子脚本 |
 | 检索 | 内存索引 + 规则排序 | 数据量小；接真实数据后替换为 Elasticsearch |
 
 ## 目录结构
@@ -69,7 +69,8 @@
 
 ~~~bash
 pnpm install
-pnpm seed        # 重建演示数据库（12 种药品 + 80 条别名索引）
+# 先在 WSL 里启动数据库（见下方“数据库”一节）
+pnpm seed        # 迁移 + 导入 12 条演示数据
 pnpm dev         # 同时启动 API(8787) 与 H5(5173)
 ~~~
 
@@ -84,7 +85,7 @@ pnpm start       # API 同时托管静态页面，访问 http://127.0.0.1:8787
 
 ### 数据库（PostgreSQL 16 + pgvector）
 
-当前 API 仍读 SQLite；PostgreSQL 用于 P0 迁移，环境已写在 `compose.yaml`。
+API 已切换到 PostgreSQL（`drugs` 兼容视图 + 仓储层）。环境写在 `compose.yaml`，SQLite 仅保留为旧演示脚本（`pnpm seed:sqlite`）。
 需先在 WSL2 中安装 Docker Engine，完整步骤见 [docs/开发环境.md](docs/开发环境.md)。
 
 ~~~bash
@@ -102,7 +103,7 @@ pnpm db:psql     # 进入 psql
 | `pnpm dev` | 并行启动前后端开发服务 |
 | `pnpm dev:api` | 只启动 API（`node --watch`） |
 | `pnpm dev:h5` | 只启动 Vite |
-| `pnpm seed` | 删除并重建 SQLite 数据库 |
+| `pnpm seed` | 迁移 PostgreSQL 并导入演示数据 |
 | `pnpm build` | 构建 H5 静态资源 |
 | `pnpm start` | 生产模式启动（API + 静态站点） |
 | `pnpm typecheck` | API 用 tsc、H5 用 vue-tsc 做类型检查 |

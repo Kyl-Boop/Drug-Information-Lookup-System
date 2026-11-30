@@ -4,6 +4,8 @@ import cors from '@fastify/cors';
 import fastifyStatic from '@fastify/static';
 import { H5_DIST, HOST, PORT } from './config.ts';
 import { HttpError } from './lib/http.ts';
+import { closePool } from './db/pg.ts';
+import { initRepository } from './domain/repository.ts';
 import { drugRoutes } from './routes/drugs.ts';
 import { interactionRoutes } from './routes/interactions.ts';
 import { metaRoutes } from './routes/meta.ts';
@@ -31,6 +33,10 @@ await app.register(async (api) => {
   await api.register(interactionRoutes);
 }, { prefix: '/api' });
 
+app.addHook('onClose', async () => {
+  await closePool();
+});
+
 if (fs.existsSync(H5_DIST)) {
   await app.register(fastifyStatic, { root: H5_DIST, prefix: '/' });
   app.setNotFoundHandler((request, reply) => {
@@ -57,7 +63,27 @@ for (const signal of ['SIGINT', 'SIGTERM'] as const) {
   });
 }
 
+async function initDatabase(attempts = 10): Promise<void> {
+  let lastError: unknown;
+  for (let attempt = 1; attempt <= attempts; attempt += 1) {
+    try {
+      await initRepository();
+      app.log.info('PostgreSQL connected, repository loaded');
+      return;
+    } catch (error) {
+      lastError = error;
+      app.log.warn(
+        'PostgreSQL not ready (attempt ' + attempt + '/' + attempts + '): ' +
+          (error instanceof Error ? error.message : String(error))
+      );
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+    }
+  }
+  throw lastError;
+}
+
 try {
+  await initDatabase();
   await app.listen({ port: PORT, host: HOST });
   app.log.info('API ready at http://' + HOST + ':' + PORT);
 } catch (error) {

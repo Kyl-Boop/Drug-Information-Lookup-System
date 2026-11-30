@@ -6,7 +6,13 @@ interface CheckBody {
   approvalNos?: string[];
 }
 
-const SEVERITY_RANK: Record<string, number> = { contraindicated: 3, major: 2, moderate: 1 };
+const SEVERITY_RANK: Record<string, number> = {
+  contraindicated: 4,
+  major: 3,
+  moderate: 2,
+  minor: 1,
+  unknown: 0
+};
 
 export async function interactionRoutes(app: FastifyInstance): Promise<void> {
   app.post<{ Body: CheckBody }>('/interactions/check', async (request) => {
@@ -59,7 +65,11 @@ export async function interactionRoutes(app: FastifyInstance): Promise<void> {
       ? 'none'
       : hits.some((h) => h.severity === 'contraindicated')
         ? 'contraindicated'
-        : hits.some((h) => h.severity === 'major') ? 'major' : 'moderate';
+        : hits.some((h) => h.severity === 'major')
+          ? 'major'
+          : hits.some((h) => h.severity === 'moderate')
+            ? 'moderate'
+            : hits.some((h) => h.severity === 'minor') ? 'minor' : 'unknown';
 
     return ok({
       level,

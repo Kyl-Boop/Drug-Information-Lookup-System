@@ -215,8 +215,8 @@ try {
     const b = await q('SELECT id FROM ingredient WHERE lower(inn_cn) = lower($1) LIMIT 1', [item.ingredientB]);
     if (!a.rows.length || !b.rows.length) continue;
     await q(
-      'INSERT INTO interaction (subject_type, ingredient_a_id, ingredient_b_id, severity, management, evidence_level, source_id, review_status) VALUES (1,$1,$2,$3,$4,1,$5,2) ON CONFLICT DO NOTHING',
-      [a.rows[0].id, b.rows[0].id, SEVERITY_MAP[item.severity] ?? 3, item.advice, sourceId]
+      'INSERT INTO interaction (subject_type, ingredient_a_id, ingredient_b_id, severity, title, management, evidence_level, source_id, review_status) VALUES (1,$1,$2,$3,$4,$5,1,$6,2) ON CONFLICT DO NOTHING',
+      [a.rows[0].id, b.rows[0].id, SEVERITY_MAP[item.severity] ?? 3, item.title, item.advice, sourceId]
     );
   }
 

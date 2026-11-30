@@ -13,7 +13,7 @@
     "dev:h5": "pnpm --filter @drug/h5 dev",
     "build": "pnpm --filter @drug/h5 build",
     "start": "pnpm --filter @drug/api start",
-    "seed": "pnpm --filter @drug/api seed",
+    "seed": "pnpm db:migrate && pnpm db:import-demo",
     "typecheck": "pnpm -r typecheck",
     "smoke": "node scripts/smoke.mjs",
     "db:up": "docker compose up -d db",
@@ -22,6 +22,7 @@
     "db:logs": "docker compose logs -f db",
     "db:psql": "docker compose exec db psql -U drug -d drug_info",
     "db:migrate": "pnpm --filter @drug/api db:migrate",
-    "db:import-demo": "pnpm --filter @drug/api db:import-demo"
+    "db:import-demo": "pnpm --filter @drug/api db:import-demo",
+    "seed:sqlite": "pnpm --filter @drug/api seed"
   }
 }
