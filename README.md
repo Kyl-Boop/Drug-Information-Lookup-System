@@ -51,6 +51,7 @@
 │           ├── styles/         # 设计变量与全局样式
 │           └── views/          # 首页 / 搜索 / 详情 / 扫码 / 关于
 ├── db/init/                    # PostgreSQL 初始化脚本（扩展）
+├── db/migrations/              # 建表与字典迁移（schema_migrations）
 ├── data/                       # （预留）采集与清洗流水线
 ├── docs/
 │   ├── 架构设计.md
@@ -89,6 +90,7 @@ pnpm start       # API 同时托管静态页面，访问 http://127.0.0.1:8787
 ~~~bash
 cp .env.example .env
 pnpm db:up       # 等价于 docker compose up -d db
+pnpm db:migrate  # 建表 + 字典（可重复执行）
 pnpm db:psql     # 进入 psql
 ~~~
 
@@ -108,6 +110,7 @@ pnpm db:psql     # 进入 psql
 | `pnpm db:down` | 停止数据库（保留数据卷） |
 | `pnpm db:reset` | 删除数据卷并重建（会清空数据） |
 | `pnpm db:psql` | 进入数据库容器执行 psql |
+| `pnpm db:migrate` | 执行 db/migrations 下未应用的迁移 |
 
 ## 持续集成
 
